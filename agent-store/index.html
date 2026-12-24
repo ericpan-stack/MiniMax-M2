@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AgentStore is a standalone marketplace demo for discovering and trying AI agents.">
+    <title>AgentStore — Discover AI agents</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="AgentStore home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        AgentStore
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#catalog">Explore</a>
+        <a href="#how-it-works">How it works</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">AI agent marketplace</p>
+        <h1>Find the right agent for the job.</h1>
+        <p class="hero-copy">Discover specialized AI agents, compare what they can do, and try a simulated conversation before you choose.</p>
+        <div class="search-box">
+          <label class="sr-only" for="agent-search">Search agents</label>
+          <span aria-hidden="true">⌕</span>
+          <input id="agent-search" type="search" placeholder="Try ‘research’, ‘coding’, or ‘writing’" autocomplete="off">
+        </div>
+        <div class="hero-proof" aria-label="Marketplace highlights">
+          <span>Curated agents</span>
+          <span>Instant demos</span>
+          <span>No signup required</span>
+        </div>
+      </section>
+
+      <section id="catalog" class="catalog" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Catalog</p>
+            <h2 id="catalog-title">Explore agents</h2>
+          </div>
+          <p id="result-count" class="result-count" aria-live="polite"></p>
+        </div>
+        <div id="category-filters" class="category-filters" aria-label="Filter by category"></div>
+        <div id="agent-grid" class="agent-grid"></div>
+      </section>
+
+      <section id="how-it-works" class="how-it-works" aria-labelledby="how-it-works-title">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-it-works-title">From discovery to done</h2>
+        <div class="steps">
+          <article>
+            <span class="step-number">01</span>
+            <h3>Discover</h3>
+            <p>Browse a curated catalog or search by task, capability, or category.</p>
+          </article>
+          <article>
+            <span class="step-number">02</span>
+            <h3>Try</h3>
+            <p>Open an agent and send a message in the simulated demo chat.</p>
+          </article>
+          <article>
+            <span class="step-number">03</span>
+            <h3>Choose</h3>
+            <p>Compare capabilities, ratings, and pricing to find your fit.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>AgentStore is a standalone frontend MVP. Catalog data and chat responses are local demos.</p>
+    </footer>
+
+    <dialog id="agent-dialog" aria-labelledby="dialog-title">
+      <button id="close-dialog" class="dialog-close" type="button" aria-label="Close agent details">×</button>
+      <div id="dialog-content"></div>
+    </dialog>
+  </body>
+</html>
